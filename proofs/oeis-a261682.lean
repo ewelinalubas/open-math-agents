@@ -10,16 +10,9 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a261682.main := by
     rw [Nat.choose_succ_succ', Nat.choose_symm_half]
     push_cast
     ring
-  obtain ⟨i, rfl | rfl⟩ := Nat.even_or_odd' k
-  · have q0 := q i
-    have u1 := u (i+1)
-    have q1 := q (i+1)
-    have u2 := u (i+2)
-    simp [OMA.S_oeis_a261682.a, mul_add, add_assoc, pow_succ, show ∀ c, (2*i+c)/2 = i + c/2 by omega, show ∀ c, (2*i+c)%2 = c%2 by omega] at *
-    grind
-  · have u1 := u (i+1)
-    have q1 := q (i+1)
-    have u2 := u (i+2)
-    have q2 := q (i+2)
-    simp [OMA.S_oeis_a261682.a, mul_add, add_assoc, pow_succ, show ∀ c, (2*i+c)/2 = i + c/2 by omega, show ∀ c, (2*i+c)%2 = c%2 by omega] at *
+  obtain ⟨i, rfl | rfl⟩ := Nat.even_or_odd' k <;>
+    have u1 := u (i+1) <;> have u2 := u (i+2) <;>
+    have q0 := q i <;> have q1 := q (i+1) <;> have q2 := q (i+2) <;>
+    simp [OMA.S_oeis_a261682.a, mul_add, add_assoc, pow_succ,
+      show ∀ c, (2*i+c)/2 = i + c/2 by omega, show ∀ c, (2*i+c)%2 = c%2 by omega] at * <;>
     grind
